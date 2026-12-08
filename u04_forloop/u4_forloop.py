@@ -17,7 +17,7 @@
 
 
 
-#i want only even numbers
+# # i want only even numbers
 # for i in range(2, 25, 2): # -- increment by 2 (therefore only even number)
 #     print(i)
 

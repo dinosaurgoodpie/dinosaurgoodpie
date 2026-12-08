@@ -8,7 +8,6 @@
 
 import random
 rannum = random.randint(1, 100)
-print(rannum)
 numguess = 0
 for i in range(7):
     while True: # -- input validation (100% tested in G3 Computing)
@@ -33,3 +32,4 @@ for i in range(7):
     numguess += 1                                                       # | more inefficient way to tell player they have run out of guesses
 else: # -- runs when the loop ends naturally (no break)               | 
     print(f"You have run out of guesses... The answer is {rannum}") # | better way to tell player they have run out of guesses
+

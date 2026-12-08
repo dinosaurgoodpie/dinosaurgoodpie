@@ -16,7 +16,7 @@
 # check that age is between 1 to 100
 # check that a real number is entered
 # while True: # -- infinite loop (True is always True)
-#     age = (input("Enter your age: ")) # -- no conversions, accept string
+#     age = input("Enter your age: ") # -- no conversions, accept string
 
 #     if not age.isdigit():
 #         print("You must enter a number.")
@@ -25,6 +25,5 @@
 #     else: 
 #         print("Age accepted.")
 #         break
-
 
 
