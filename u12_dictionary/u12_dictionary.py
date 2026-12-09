@@ -34,11 +34,11 @@
 # keep asking customer until customer say stop
 # keep a tally of what the customer order in total
 # show itemised receipt with total
-menu = {"Spaghetti":15.95, "Hamburger":7.90, "Coke":4.50, "Mushroom Soup":5.70, "Fries":6.00, "Waffles": 9.00}
+menu = {"spaghetti":15.95, "hamburger":7.90, "coke":2.50, "mushroom Soup":5.70, "fries":6.00, "waffles": 9.00}
 order = {}
 total = 0
 while True:
-    choice = input("What would you like to eat today? ")
+    choice = input("What would you like to eat today? ").lower()
     # print(choice)
     if choice in menu:
         # print("lalalaa")
@@ -55,7 +55,7 @@ while True:
                 print(f"Your total will be ${total}.")
                 break
     else:
-        print("Our apologies, we do not sell {choice}.")
+        print(f"Our apologies, we do not sell {choice}.")
 
 
 

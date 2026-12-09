@@ -101,16 +101,37 @@ capitals = {
 country = input("Please enter the name of a country: ").lower()
 if country in capitals:
     print(f"{country}'s capital city is {capitals[country]}.")
+else:
+    print(f"{country} is not inside our database.")
+
 remove = input("Would you like to remove any of the entries? (Y or N): ")
 if remove == "Y":
     rcountry = input("What country would you like to remove? ").lower()
-    del capitals[rcountry]
+    if rcountry in capitals:
+        del capitals[rcountry]
+        print(f"{rcountry} has been removed from our database.")
+    else:
+        print(f"{rcountry} is not inside our database, therefore it cannot be removed.")
+
 add = input("Would you like to add a new entry? (Y or N): ")
 if add == "Y":
     acountry = input("What country would you like to add? ").lower()
-    acapital = input(f"What is {acountry}'s capital? ").lower()
-    capitals[acountry] = acapital
-    print(capitals)
+    if acountry not in capitals:
+        acapital = input(f"What is {acountry}'s capital? ").lower()
+        capitals[acountry] = acapital
+        print(f"{acountry} and its capital {acapital} have been added to our database.")
+    else:
+        ccapital = input(f"{acountry} is already inside our database. Would you like to change its capital? (Y or N): ")
+        if ccapital == "Y":
+            acapital = input(f"What is {acountry}'s capital? ").lower()
+            capitals[acountry] = acapital
+            print(f"{acountry} and its capital {acapital} have been updated in our database.")
+
+print("All countries and their capitals currently in our database: ")
+for i in capitals:
+    print(f"{i}: {capitals[i]}")
+
+
 
 
 
