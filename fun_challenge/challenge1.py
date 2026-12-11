@@ -58,7 +58,7 @@ def decrypt_sentence(alphabets, key, sentence):
 
 # decrypt = decrypt_letter(alphabets, key, output)
 # print(decrypt)
-
+key = None
 while True:
     print("------OPTIONS------")
     print("1 = Set Key")
@@ -68,17 +68,23 @@ while True:
     qn1 = input("Choose option: ")
     if qn1 == "1":
         key = int(input("What key? "))
-    elif qn1 == "2":
-        qn2 = input("Enter the sentence you want to encrypt: ")
+    elif qn1 == "2" and key is not None:
+        qn2 = input("Enter the sentence you want to encrypt: ").upper()
         outsentence = encrypt_sentence(alphabets, key, qn2)
         print(f"The encrypted sentence is: {outsentence}")
-    elif qn1 == "3":
-        qn2 = input("Enter the sentence you want to decrypt: ")
+    elif qn1 == "2" and key is None:
+        print("Please set the key first. ")
+    elif qn1 == "3" and key is not None:
+        qn2 = input("Enter the sentence you want to decrypt: ").upper()
         decrypted_sentence = decrypt_sentence(alphabets, key, qn2)
-        print(decrypted_sentence)
+        print(f"The decrypted sentence is: {decrypted_sentence}")
+    elif qn1 == "3" and key is None:
+        print("Please set the key first. ")
     elif qn1 == "4":
         print("Bye! ")
         break
+    else:
+        print("Invalid option. Please try again.")
 
 
 
